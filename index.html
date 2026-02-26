@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmiliDent Clinic Makassar</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           KONFIGURASI WARNA & DASAR (GLOBAL)
+           ========================================= */
+        :root {
+            --primary-color: #0c7a43; /* Hijau Klinik */
+            --accent-color: #f7b500;  
+            --dark-color: #2c3e50;
+            --light-bg: #f9fbff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: #444;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* =========================================
+           BAGIAN NAVBAR (HEADER)
+           ========================================= */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            color: #777;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--primary-color); }
+
+        nav .btn-kontak {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 5px;
+            margin-left: 15px;
+        }
+
+        /* =========================================
+           BAGIAN HERO SECTION (BANNER ATAS)
+           ========================================= */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1598256989800-fe5f95da9787?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-content { max-width: 800px; padding: 0 20px; }
+        .hero-content h1 { font-size: 3rem; margin-bottom: 20px; }
+
+        /* PERBAIKAN SPASI: Memberikan jarak antara teks P dan tombol */
+        .hero-content p { 
+            font-size: 1.1rem;
+            margin-bottom: 35px; /* Spasi ditingkatkan agar tidak mepet */
+            font-weight: 300;
+        }
+
+        .btn-main {
+            padding: 15px 40px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.4s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* =========================================
+           BAGIAN DETAIL LAYANAN (TABS SYSTEM)
+           ========================================= */
+        .section-padding { padding: 60px 8%; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 2.2rem; color: var(--dark-color); }
+        .section-title span { color: var(--primary-color); }
+
+        .tabsWrap {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tabs { display: flex; background: #f1f5f9; }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748b;
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            background: #fff;
+            color: var(--primary-color);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .tabPanels { padding: 40px; }
+        .panel { display: none; animation: fadeIn 0.4s ease; }
+        .panel.active { display: block; }
+
+        /* STYLE PRICELIST DALAM TAB */
+        .serviceRow {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #f1f5f9;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .thumb {
+            width: 90px; height: 90px;
+            background: var(--primary-color);
+            color: #fff; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; text-align: center; font-weight: 700;
+            margin-right: 20px;
+        }
+
+        .green { color: #16a34a; font-size: 1.1rem; margin-left: 10px; }
+
+        /* =========================================
+           BAGIAN LOKASI & KONTAK
+           ========================================= */
+        .contact-container { display: flex; gap: 50px; flex-wrap: wrap; }
+        .map-box { flex: 2; min-width: 300px; }
+        .info-box { 
+            flex: 1; min-width: 300px; background: #fff; 
+            padding: 40px; border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+        }
+
+        /* =========================================
+           BAGIAN FOOTER & WA FLOAT
+           ========================================= */
+        footer { background: #111; color: #fff; padding: 40px; text-align: center; margin-top: 50px; }
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 1000; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .contact-container { flex-direction: column; }
+            .hero-content h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/6285825136923" class="wa-float" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="35" alt="WA">
+    </a>
+
+    <header>
+        <div class="logo">SmiliDent <span>Clinic Makassar</span></div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#detail">Info Layanan</a>
+            <a href="#lokasi">Lokasi</a>
+            <a href="index.php">Biodata</a>
+            <a href="javascript:void(0)" onclick="alert('Modal Belum Dibuat')" class="btn-kontak">Reservasi</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Spesialis Estetika Gigi Makassar</h1>
+            <p>Perawatan berkualitas dengan harga transparan dan dokter profesional.</p>
+            <a href="javascript:void(0)" class="btn-main">Konsultasi Sekarang</a>
+        </div>
+    </section>
+
+    <section id="detail" class="section-padding">
+        <div class="section-title">
+            <h2>Detail <span>Klinik Kami</span></h2>
+        </div>
+
+        <div class="tabsWrap">
+            <div class="tabs">
+                <div class="tab active" onclick="openTab(event, 'fasilitas')">Fasilitas</div>
+                <div class="tab" onclick="openTab(event, 'layanan')">Pricelist</div>
+            </div>
+
+            <div class="tabPanels">
+                <div id="fasilitas" class="panel active">
+                    <h3>Kenyamanan Pasien Utama</h3>
+                    <p>Ruang tunggu estetik, Free Wi-Fi, dan standar sterilisasi tinggi.</p>
+                </div>
+
+                <div id="layanan" class="panel">
+                    <div class="serviceRow">
+                        <div class="thumb">SCALING<br>GIGI</div>
+                        <div class="serviceMeta">
+                            <div class="serviceName">6 in 1 Signature Scaling</div>
+                            <div class="priceGrid">
+                                <span><s>Rp 480.000</s></span>
+                                <span class="green"><b>Rp 199.000</b></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lokasi" class="section-padding" style="background: #fff;">
+        <div class="section-title">
+            <h2>Lokasi <span>Strategis</span></h2>
+        </div>
+        <div class="contact-container">
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.575005910416!2d119.394142675866!3d-5.171887352353066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMTAnMTguOCJTIDExOcKwMjMnNDYuNyJF!5e0!3m2!1sid!2sid!4v1700000000000"
+                    width="100%" height="400" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+            <div class="info-box">
+                <h4>Alamat</h4>
+                <p>Jl. Perintis KM.10 (Area Kampus Unhas), Makassar</p><br>
+                <h4>Jam Praktik</h4>
+                <p>10.00 - 22.00 WITA</p><br>
+                <button class="btn-main" style="width: 100%;">Ambil Antrean</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SmiliDent Clinic Makassar.</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, panel, tab;
+            panel = document.getElementsByClassName("panel");
+            for (i = 0; i < panel.length; i++) { panel[i].classList.remove("active"); }
+            tab = document.getElementsByClassName("tab");
+            for (i = 0; i < tab.length; i++) { tab[i].classList.remove("active"); }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
